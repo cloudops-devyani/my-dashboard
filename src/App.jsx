@@ -42,6 +42,27 @@ function App() {
               >
                 <h3>Battery {battery.id}</h3>
                 <p>Charge: {battery.charge}%</p>
+
+                {/* The charge bar: a grey track with a colored fill inside */}
+                <div
+                  style={{
+                    height: '12px',
+                    width: '100%',
+                    backgroundColor: '#ddd',
+                    borderRadius: '6px',
+                    overflow: 'hidden',
+                    margin: '8px 0',
+                  }}
+                >
+                  <div
+                    style={{
+                      height: '100%',
+                      width: `${battery.charge}%`,
+                      backgroundColor: battery.charge < 20 ? 'red' : '#4caf50',
+                    }}
+                  />
+                </div>
+
                 <p>In: {battery.truck}</p>
                 {battery.charge < 20 && (
                   <p style={{ color: 'red', fontWeight: 'bold' }}>⚠️ Low battery</p>
