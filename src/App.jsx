@@ -14,6 +14,9 @@ function App() {
       })
   }, [])
 
+  // Count how many batteries are below 20% — the ones needing attention.
+  const lowCount = batteries.filter((b) => b.charge < 20).length
+
   return (
     <div style={{ padding: '20px' }}>
       <h1>Battery Dashboard</h1>
@@ -23,6 +26,13 @@ function App() {
       ) : (
         <>
           <p>Showing {batteries.length} batteries</p>
+
+          {lowCount > 0 && (
+            <p style={{ color: 'red', fontWeight: 'bold' }}>
+              ⚡ {lowCount} {lowCount === 1 ? 'battery needs' : 'batteries need'} attention
+            </p>
+          )}
+
           <div
             style={{
               display: 'grid',
@@ -43,7 +53,6 @@ function App() {
                 <h3>Battery {battery.id}</h3>
                 <p>Charge: {battery.charge}%</p>
 
-                {/* The charge bar: a grey track with a colored fill inside */}
                 <div
                   style={{
                     height: '12px',
